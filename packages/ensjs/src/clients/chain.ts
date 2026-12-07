@@ -208,58 +208,58 @@ export const ensL1Contracts = {
     // `ensDefaultReverseRegistrar`, and the other adapter's REVERSE_REGISTRAR
     // is `ensReverseRegistrar`.
     ensDefaultReverseRegistrarAdapter: {
-      address: '0x36f97328e843e37520cbF530e9402791c2754066',
+      address: '0x5ACBA9eC61155bB73399fd10db66Dd480419B9Fa',
     },
     ensReverseRegistrarAdapter: {
-      address: '0x56Bce5E727FAa9D237341Bb5B9E8a03D5919779d',
+      address: '0xd882ee8e4FAE38eB6BA86dfb7C858c57a7548550',
     },
     ensUniversalResolver: {
       address: '0xeEeEEEeE14D718C2B47D9923Deab1335E144EeEe',
     },
     ensUniversalHelper: {
-      address: '0xd453e5Bdb62CC3beA84341B1e306319C8Ffd7DFe',
+      address: '0x11965C28990F0004Ee4BC83A00421Bd6E1B8e4f1',
     },
     ensPermissionedResolverImpl: {
-      address: '0x115eb53F0c60696633855F90b138178Fb40b2b2C',
+      address: '0x2D686e0a740E7bAE291e2eBb342f0222a1cCFE9c',
     },
     ensRegistry: {
-      address: '0xD4eBcbBdF463C9c45784603Db0dDD499BC44A8B4',
+      address: '0x8883AD83d864B980E4E59616064435a3E4e13Da0',
     },
     ensVerifiableFactory: {
-      address: '0xDa70306C98E97eCe36F997a21368e53298572991',
+      address: '0x85dd30ad2F0aB38a1e30512Ca086F2b64c37Ec2e',
     },
     ensEthRegistrar: {
-      address: '0xf633e7FC17e2bbE0D0965D18ec1821dcB754a3d3',
+      address: '0xCb652D346b20CddECcae9083Bcf4B3A0a7999E4c',
     },
     ensEthRenewerV1: {
-      address: '0xf2ece44980778966b8a0FccB3A9E339440f6e045',
+      address: '0x1dEB5C9fBaeEAF507A812c955C62f456f439561C',
     },
     usdc: {
-      address: '0x240b0316Df57887DBBE58b586508b19e633a14aa',
+      address: '0xF1ec463D35890E30A0cC58250DB3D10Da59966D6',
     },
     dai: {
-      address: '0xF6faC8A58a0BE13b9197f27C41B73162Fe32572b',
+      address: '0x2a1Bbd2b307672E848De4b3de9360B0E3407155e',
     },
     ensUserRegistryImpl: {
-      address: '0x0822d199699f0a9D378617817a1439663234a126',
+      address: '0xFBF40D9Eb1938c88609144C0307343A0fF42D1F1',
     },
     ensUserRegistryFactory: {
-      address: '0xDa70306C98E97eCe36F997a21368e53298572991',
+      address: '0x85dd30ad2F0aB38a1e30512Ca086F2b64c37Ec2e',
     },
     ensStandardRentPriceOracle: {
-      address: '0x8196665D4ca7488B6474a9EC8E7d2719FB42263A',
+      address: '0xf8Ab1Ff8590e48577AA37932efE504A68Af79998',
     },
     ensHcaFactory: {
-      address: '0x6Bad0176236e97b346B5Dd13BCc8325B931EE8ab',
+      address: '0x28Fff1372621B49A54f21b68BAa77991BA7AbF5a',
     },
     ensLockedMigrationController: {
-      address: '0x6029a063d69b09D23c52a754a90E4FE43aDac3A8',
+      address: '0x9D922711A70A824c56aEeBF23CEe08b016779D7F',
     },
     ensUnlockedMigrationController: {
-      address: '0x2a35B94DF22cc7354570be2284655E2CDC0e64A2',
+      address: '0x2EF97622168416501795149d14Ca7c7ae9f5BD47',
     },
     ensMigrationHelper: {
-      address: '0xA8F86EE5cdD28703bd876F3a8c10B1DE70f36899',
+      address: '0x20abFAC81b953Bf291422E167BD30De978c9a0Af',
     },
   },
 } as const satisfies Record<
