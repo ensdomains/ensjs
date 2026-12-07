@@ -111,7 +111,7 @@ const wallet = createWalletClient({
 const hash = await renewName(wallet, {
   name: 'example.eth',
   duration: 31536000n, // 1 year
-  paymentToken: '0x240b0316Df57887DBBE58b586508b19e633a14aa', // USDC (Sepolia)
+  paymentToken: '0xF1ec463D35890E30A0cC58250DB3D10Da59966D6', // USDC (Sepolia)
   contract: 'ensEthRegistrar',
 })
 // 0x...
