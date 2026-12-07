@@ -1,5 +1,11 @@
 # @ensdomains/ensjs
 
+## 5.4.1
+
+### Patch Changes
+
+- [#461](https://github.com/ensdomains/ensjs/pull/461) [`6454884`](https://github.com/ensdomains/ensjs/commit/6454884c89a13cd2d895c97bf6d7529fccf03c07) Thanks [@Malak67](https://github.com/Malak67)! - Point the Sepolia v2 contracts at the 2026-12-07 redeploy (contracts-v2 pull request 511). `ensUniversalResolver` is unchanged; its proxy now fronts the new `UniversalResolverV2`.
+
 ## 5.4.0
 
 ### Minor Changes
