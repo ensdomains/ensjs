@@ -62,6 +62,12 @@ export const supportedL1Contracts = [
   'ensLockedMigrationController',
   'ensUnlockedMigrationController',
   'ensMigrationHelper',
+  'ensRootRegistry',
+  'ensPublicResolverSet',
+  'ensPublicResolverV2',
+  'ensWrapperRegistryImpl',
+  'ensHcaImplementation',
+  'ensHcaOwnerAndSessionValidator',
 
   // UR
   'ensUniversalResolver',
@@ -162,6 +168,24 @@ export const ensL1Contracts = {
     ensMigrationHelper: {
       address: '0x6c8452AFc6043b5aF32eb345A8135108906F07ee',
     },
+    ensRootRegistry: {
+      address: '0x2553c09bE6447BeFfdB86FA622ad41fB8f77A91e',
+    },
+    ensPublicResolverSet: {
+      address: '0xfFCedA021CBDF20f1a66ebbef32E49d208cAbf62',
+    },
+    ensPublicResolverV2: {
+      address: '0x66f9F566fF2f26309C1Bd9134388478A801dA3e1',
+    },
+    ensWrapperRegistryImpl: {
+      address: '0xe86A4ef4d7A210aAA1d6A9594fC7Add7cD2Cf888',
+    },
+    ensHcaImplementation: {
+      address: '0x116F462FA078ec0009e9b25DCd60309E70aaC4F4',
+    },
+    ensHcaOwnerAndSessionValidator: {
+      address: '0xa818428ed2F3F949bdc71b8A15bDD7B5D27ce938',
+    },
   },
   [supportedL1Chains.sepolia]: {
     ensBaseRegistrarImplementation: {
@@ -260,6 +284,24 @@ export const ensL1Contracts = {
     },
     ensMigrationHelper: {
       address: '0x20abFAC81b953Bf291422E167BD30De978c9a0Af',
+    },
+    ensRootRegistry: {
+      address: '0x256E2630f8d137066320Be9c5cD8fa9766E428F0',
+    },
+    ensPublicResolverSet: {
+      address: '0xBEc5CDa9e4fA356680779Ef7a7A94b7743A0a56E',
+    },
+    ensPublicResolverV2: {
+      address: '0x744dA9061F3Bfb2e4FBfBC76d312B590126b471C',
+    },
+    ensWrapperRegistryImpl: {
+      address: '0x5e3F47539C2f3792a8eBF71E420F957dDf07f5DC',
+    },
+    ensHcaImplementation: {
+      address: '0x33A32aecf5309Da11d03bf21478e6B7c41D9F75e',
+    },
+    ensHcaOwnerAndSessionValidator: {
+      address: '0xD7B6F9a5778354791184EBdaC88C68e8D737730a',
     },
   },
 } as const satisfies Record<
