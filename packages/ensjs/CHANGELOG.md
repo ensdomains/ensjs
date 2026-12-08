@@ -1,5 +1,11 @@
 # @ensdomains/ensjs
 
+## 5.4.2
+
+### Patch Changes
+
+- [#463](https://github.com/ensdomains/ensjs/pull/463) [`988e8c3`](https://github.com/ensdomains/ensjs/commit/988e8c35ae427060f88d5ec661b264d0355bf779) Thanks [@Malak67](https://github.com/Malak67)! - Add the ENSv2 RootRegistry, PublicResolverSet, PublicResolverV2, WrapperRegistryImpl, StandaloneHCAImplementation and HCAOwnerAndSessionValidator addresses for mainnet and Sepolia.
+
 ## 5.4.1
 
 ### Patch Changes
