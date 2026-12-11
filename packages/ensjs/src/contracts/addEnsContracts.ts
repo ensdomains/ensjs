@@ -43,6 +43,3 @@ export const addEnsContracts = <const chain extends AnySupportedL1Chain>(
     subgraphs: ensL1Subgraphs[chain.id as SupportedL1ChainId],
   } as unknown as ChainWithEns<chain>
 }
-
-/** @deprecated Use {@link addEnsContracts} instead. */
-export const addEnsL1Contracts = addEnsContracts

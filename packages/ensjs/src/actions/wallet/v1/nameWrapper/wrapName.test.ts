@@ -1,7 +1,7 @@
 import { registrySetApprovalForAllSnippet } from '@ensdomains/ensjs-abi/registry'
 import type { Address, Hex } from 'viem'
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import { getChainContractAddress } from '../../../../contracts/getChainContractAddress.js'
+import { getChainContractAddress } from '../../../../clients/chain.js'
 import {
   publicClient,
   testClient,
@@ -32,13 +32,13 @@ const approve = async () => {
   return walletClient.writeContract({
     abi: registrySetApprovalForAllSnippet,
     address: getChainContractAddress({
-      client: walletClient,
+      chain: walletClient.chain,
       contract: 'ensLegacyRegistry',
     }),
     functionName: 'setApprovalForAll',
     args: [
       getChainContractAddress({
-        client: walletClient,
+        chain: walletClient.chain,
         contract: 'ensNameWrapper',
       }),
       true,

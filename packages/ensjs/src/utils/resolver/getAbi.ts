@@ -17,31 +17,6 @@ import type { DecodedAbi, Prettify } from '../../types/index.js'
 import { inflateFromHex } from '../deflate.js'
 import { MAX_ABI_CBOR_BYTES, validateAbiCbor } from './validateAbiCbor.js'
 
-/** @deprecated */
-export type GetAbiParameters = {
-  /** Name to get ABI record for */
-  name: string
-  /** Supported content types as bitwise
-   * ID 1: JSON
-   * ID 2: zlib compressed JSON
-   * ID 4: CBOR
-   * ID 8: URI
-   */
-  supportedContentTypes?: bigint | undefined
-  /** Whether or not to throw decoding errors */
-  strict?: boolean | undefined
-}
-
-/**
- * @deprecated
- */
-export type GetAbiReturnType = Prettify<DecodedAbi | null>
-
-/**
- * @deprecated
- */
-export type GetAbiErrorType = Error
-
 // ================================
 // Get ABI parameters
 // ================================
