@@ -7,22 +7,6 @@ import {
   namehash,
 } from 'viem'
 
-/** @deprecated */
-export type GetTextParameters = {
-  /** Name to get text record for */
-  name: string
-  /** Text record key to get */
-  key: string
-  /** Whether or not to throw decoding errors */
-  strict?: boolean
-}
-
-/** @deprecated */
-export type GetTextReturnType = string | null
-
-/** @deprecated */
-export type GetTextErrorType = Error
-
 // ================================
 // Get text parameters
 // ================================

@@ -24,34 +24,6 @@ import {
 
 const defaultCoinValue = 60 as const
 
-/** @deprecated */
-export type GetAddressParameters<
-  coin extends number | string | undefined = undefined,
-> = {
-  /** Name to get the address record for */
-  name: string
-  /** Coin to get the address record for, can be either symbol (string) or coinId (number) (default: `60`) */
-  coin?: coin
-  /** Optionally return raw bytes value of address record (default: false) */
-  bypassFormat?: boolean
-  /** Whether or not to throw decoding errors */
-  strict?: boolean
-}
-
-/** @deprecated */
-export type GetAddressReturnType<
-  coin extends number | string | undefined = undefined,
-> = Prettify<ResolveCoinReturnType<
-  undefined extends coin
-    ? typeof defaultCoinValue
-    : coin extends number | string
-      ? coin
-      : string
-> | null>
-
-/** @deprecated */
-export type GetAddressErrorType = Error
-
 type ResolveCoinReturnType<coin extends number | string> = coin extends
   | 60
   | 'eth'

@@ -126,4 +126,3 @@ export {
   permissionedResolverRevokeRootRolesSnippet,
   permissionedResolverRolesSnippet,
 } from '@ensdomains/ensjs-abi/v2/permissionedResolver'
-export { getChainContractAddress } from './getChainContractAddress.js'

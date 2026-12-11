@@ -6,7 +6,7 @@ import {
 import type { Address, Hex } from 'viem'
 import { namehash } from 'viem/ens'
 import { afterEach, beforeAll, beforeEach, expect, it } from 'vitest'
-import { getChainContractAddress } from '../../../../contracts/getChainContractAddress.js'
+import { getChainContractAddress } from '../../../../clients/chain.js'
 import {
   publicClient,
   testClient,
@@ -47,7 +47,7 @@ it('should allow creating a subname on the registry', async () => {
     abi: registryOwnerSnippet,
     functionName: 'owner',
     address: getChainContractAddress({
-      client: publicClient,
+      chain: publicClient.chain,
       contract: 'ensLegacyRegistry',
     }),
     args: [namehash('test.test123.eth')],
@@ -70,7 +70,7 @@ it('should allow creating a subname on the namewrapper', async () => {
     abi: nameWrapperOwnerOfSnippet,
     functionName: 'ownerOf',
     address: getChainContractAddress({
-      client: publicClient,
+      chain: publicClient.chain,
       contract: 'ensNameWrapper',
     }),
     args: [BigInt(namehash('test.wrapped.eth'))],
@@ -81,7 +81,7 @@ it('should allow creating a subname on the namewrapper', async () => {
     abi: nameWrapperGetDataSnippet,
     functionName: 'getData',
     address: getChainContractAddress({
-      client: publicClient,
+      chain: publicClient.chain,
       contract: 'ensNameWrapper',
     }),
     args: [BigInt(namehash('test.wrapped.eth'))],
@@ -120,7 +120,7 @@ it('should create a subname on the namewrapper with max expiry if pcc is burned 
     abi: nameWrapperOwnerOfSnippet,
     functionName: 'ownerOf',
     address: getChainContractAddress({
-      client: publicClient,
+      chain: publicClient.chain,
       contract: 'ensNameWrapper',
     }),
     args: [BigInt(namehash('test.wrapped.eth'))],

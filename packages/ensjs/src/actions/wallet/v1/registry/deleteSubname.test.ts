@@ -6,7 +6,7 @@ import { nameWrapperOwnerOfSnippet } from '@ensdomains/ensjs-abi/v1/nameWrapper'
 import { type Address, type Hex, zeroAddress } from 'viem'
 import { namehash } from 'viem/ens'
 import { afterEach, beforeAll, beforeEach, expect, it } from 'vitest'
-import { getChainContractAddress } from '../../../../contracts/getChainContractAddress.js'
+import { getChainContractAddress } from '../../../../clients/chain.js'
 import {
   publicClient,
   testClient,
@@ -35,7 +35,7 @@ const getOwner = async (name: string) => {
     abi: registryOwnerSnippet,
     functionName: 'owner',
     address: getChainContractAddress({
-      client: publicClient,
+      chain: publicClient.chain,
       contract: 'ensLegacyRegistry',
     }),
     args: [namehash(name)],
@@ -47,7 +47,7 @@ const getNameWrapperOwner = async (name: string) => {
     abi: nameWrapperOwnerOfSnippet,
     functionName: 'ownerOf',
     address: getChainContractAddress({
-      client: publicClient,
+      chain: publicClient.chain,
       contract: 'ensNameWrapper',
     }),
     args: [BigInt(namehash(name))],
@@ -59,7 +59,7 @@ const getResolver = async (name: string) => {
     abi: registryResolverSnippet,
     functionName: 'resolver',
     address: getChainContractAddress({
-      client: publicClient,
+      chain: publicClient.chain,
       contract: 'ensLegacyRegistry',
     }),
     args: [namehash(name)],

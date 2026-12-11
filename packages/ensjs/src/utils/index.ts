@@ -1,5 +1,3 @@
-export * from './ccipBatchRequest.js'
-export * from './ccipRequest.js'
 export * from './clientWithOverrides.js'
 export * from './consts.js'
 export * from './contentHash.js'

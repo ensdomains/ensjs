@@ -1,13 +1,12 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 
-import type { Address } from 'viem'
+import { type Address, zeroAddress } from 'viem'
 import type { ChainWithSubgraph } from '../../clients/chain.js'
 import {
   FilterKeyRequiredError,
   InvalidFilterKeyError,
   InvalidOrderByError,
 } from '../../errors/subgraph.js'
-import { EMPTY_ADDRESS } from '../../utils/consts.js'
 import { createSubgraphClient } from './client.js'
 import {
   type DomainFilter,
@@ -253,7 +252,7 @@ const getNamesForAddress = async (
     whereFilters.push({
       or: [
         {
-          owner_not: EMPTY_ADDRESS,
+          owner_not: zeroAddress,
         },
         {
           resolver_not: null,
@@ -261,7 +260,7 @@ const getNamesForAddress = async (
         {
           and: [
             {
-              registrant_not: EMPTY_ADDRESS,
+              registrant_not: zeroAddress,
             },
             {
               registrant_not: null,

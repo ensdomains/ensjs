@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 
+import { zeroAddress } from 'viem'
 import { namehash } from 'viem/ens'
 import type { ChainWithSubgraph } from '../../clients/chain.js'
 import { InvalidOrderByError } from '../../errors/subgraph.js'
-import { EMPTY_ADDRESS } from '../../utils/consts.js'
 import { createSubgraphClient } from './client.js'
 import {
   type DomainFilter,
@@ -150,7 +150,7 @@ const getSubnames = async <_chain extends ChainWithSubgraph>(
     whereFilters.push({
       or: [
         {
-          owner_not: EMPTY_ADDRESS,
+          owner_not: zeroAddress,
         },
         {
           resolver_not: null,
@@ -158,7 +158,7 @@ const getSubnames = async <_chain extends ChainWithSubgraph>(
         ...(name.toLowerCase() === 'eth'
           ? [
               {
-                registrant_not: EMPTY_ADDRESS,
+                registrant_not: zeroAddress,
               },
             ]
           : []),
