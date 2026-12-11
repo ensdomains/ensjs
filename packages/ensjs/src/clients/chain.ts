@@ -88,10 +88,10 @@ export const ensL1Contracts = {
       address: '0xa12159e5131b1eEf6B4857EEE3e1954744b5033A',
     },
     ensLegacyDnsRegistrar: {
-      address: '0xB32cB5677a7C971689228EC835800432B339bA2B',
+      address: '0x084462610A20eFbDB686b30fe587ecA0E234D2EF',
     },
     ensLegacyDnssecImpl: {
-      address: '0x0fc3152971714E5ed7723FAFa650F86A4BaF30C5',
+      address: '0x668ad4467129d49ECbe6274d95197797C0E262AA',
     },
     ensEthRegistrarController: {
       address: '0x253553366Da8546fC250F225fe3d25d0C782303b',
