@@ -1,5 +1,13 @@
 # @ensdomains/ensjs
 
+## 5.4.3
+
+### Patch Changes
+
+- [#460](https://github.com/ensdomains/ensjs/pull/460) [`8b8f924`](https://github.com/ensdomains/ensjs/commit/8b8f9243c5a5b09cb0c8ffa388fcacea4009aa47) Thanks [@Crypt0-Gr0wth](https://github.com/Crypt0-Gr0wth)! - `ccipRequest`: encode failed batch gateway lookups as the ENSIP-21 `HttpError(uint16,string)` so the Universal Resolver passes them on as `HttpError` instead of wrapping them in `UnsafeBatchGatewayResponse`.
+
+- [#465](https://github.com/ensdomains/ensjs/pull/465) [`288738c`](https://github.com/ensdomains/ensjs/commit/288738cff4b1afccdf238b69483a74bc945cc9be) Thanks [@v1rtl](https://github.com/v1rtl)! - Point mainnet `ensLegacyDnsRegistrar` and `ensLegacyDnssecImpl` at the DNSRegistrar and DNSSECImpl the DAO switched to for the 2026 root KSK rollover. The previous oracle can no longer verify proofs, so DNS imports through ensjs failed on mainnet.
+
 ## 5.4.2
 
 ### Patch Changes
