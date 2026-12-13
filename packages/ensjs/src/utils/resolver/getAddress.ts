@@ -14,7 +14,6 @@ import {
   type TrimErrorType,
   trim,
 } from 'viem'
-import { type NormalizeErrorType, normalize } from 'viem/ens'
 import type { ErrorType } from '../../errors/utils.js'
 import type { DecodedAddr, Prettify } from '../../types/index.js'
 import {
@@ -87,7 +86,6 @@ export type GetAddressParametersParameters<
 export type GetAddressParametersErrorType =
   | GetCoderFromCoinErrorType
   | NamehashErrorType
-  | NormalizeErrorType
 
 export function getAddressParameters<
   coin extends number | string | undefined = undefined,
@@ -118,10 +116,7 @@ export function getAddressParameters<
       functionName: 'addr',
       args: [
         // may throw NamehashErrorType
-        namehash(
-          // may throw NormalizeErrorType
-          normalize(name),
-        ),
+        namehash(name),
       ],
     } as const
 
@@ -130,10 +125,7 @@ export function getAddressParameters<
     functionName: 'addr',
     args: [
       // may throw NamehashErrorType
-      namehash(
-        // may throw NormalizeErrorType
-        normalize(name),
-      ),
+      namehash(name),
       BigInt(bypassFormat ? coin : coinType),
     ],
   } as const
