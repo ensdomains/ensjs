@@ -494,6 +494,47 @@ describe('encodeFuses', () => {
         }),
       ).toBe(0x50003)
     })
+    it('encodes top-bit parent fuse (0x80000000) as unsigned uint32', () => {
+      expect(
+        encodeFuses({
+          input: {
+            parent: {
+              unnamed: [0x80000000n],
+            },
+          },
+        }),
+      ).toBe(0x80000000)
+
+      const combined = encodeFuses({
+        input: {
+          parent: {
+            unnamed: [0x80000000n],
+          },
+          child: {
+            named: ['CANNOT_UNWRAP'],
+          },
+        },
+      })
+      expect(combined).toBe(0x80000001)
+
+      const decoded = decodeFuses(combined)
+      expect(decoded.parent.unnamed['0x80000000']).toBe(true)
+      expect(decoded.child.CANNOT_UNWRAP).toBe(true)
+      expect(decoded.parent.PARENT_CANNOT_CONTROL).toBe(false)
+
+      expect(
+        encodeFuses({
+          input: {
+            parent: {
+              number: 0xfffd0000n,
+            },
+            child: {
+              number: 0xffffn,
+            },
+          },
+        }),
+      ).toBe(0xfffdffff)
+    })
     it('validates number input', () => {
       expect(
         encodeFuses({
