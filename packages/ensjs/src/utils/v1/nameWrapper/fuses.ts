@@ -354,7 +354,7 @@ export const encodeFuses = ({
         })
       : 0
 
-  return Number(childFuses | parentFuses)
+  return (childFuses | parentFuses) >>> 0
 }
 
 // ================================
