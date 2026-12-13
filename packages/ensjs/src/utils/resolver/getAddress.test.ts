@@ -2,13 +2,14 @@ import {
   publicResolverMultiAddrSnippet,
   publicResolverSingleAddrSnippet,
 } from '@ensdomains/ensjs-abi/v1/publicResolver'
-import { encodeFunctionResult } from 'viem'
+import { encodeFunctionResult, namehash } from 'viem'
 import { describe, expect, it } from 'vitest'
 import {
   decodeAddressResult,
   decodeAddressResultFromPrimitiveTypes,
   getAddressParameters,
 } from './getAddress.js'
+import { getTextParameters } from './getText.js'
 
 describe('getAddressParameters', () => {
   it('returns parameters for ETH address', () => {
@@ -114,6 +115,23 @@ describe('getAddressParameters', () => {
         "functionName": "addr",
       }
     `)
+  })
+
+  it('accepts a name with an encoded labelhash', () => {
+    const name =
+      '[9c22ff5f21f0b81b113e63f7db6da94fedef11b2119b4088b89664fb9a3cb658].eth'
+    expect(getAddressParameters({ name }).args).toEqual([namehash(name)])
+    expect(getAddressParameters({ name, coin: 'btc' }).args).toEqual([
+      namehash(name),
+      0n,
+    ])
+  })
+
+  it('uses the same node as the other record getters', () => {
+    const name = 'Test.eth'
+    expect(getAddressParameters({ name }).args[0]).toBe(
+      getTextParameters({ name, key: 'url' }).args[0],
+    )
   })
 })
 
