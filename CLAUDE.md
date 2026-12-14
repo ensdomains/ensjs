@@ -131,7 +131,7 @@ export const actionName = async (
 
 ## Key Dependencies
 
-- `viem` (peer dependency ^2.30.6) - Ethereum interactions
+- `viem` (peer dependency ^2.31.5) - Ethereum interactions
 - `@adraffy/ens-normalize` - Name normalization
 - `@ensdomains/address-encoder` - Address encoding
 - `@ensdomains/content-hash` - Content hash encoding

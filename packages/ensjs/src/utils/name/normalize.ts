@@ -37,9 +37,6 @@ export type NormalizeErrorType = ErrorType
  */
 export const normalize = (name: string) => (name ? ens_normalize(name) : name)
 
-/** @deprecated use `normalize` instead */
-export const normalise = normalize
-
 // ================================
 // Extra Exports
 // ================================
@@ -47,12 +44,8 @@ export const normalise = normalize
 export const beautify = ens_beautify
 export const emoji = ens_emoji
 export const normalizeFragment = ens_normalize_fragment
-/** @deprecated use `normalizeFragment` instead */
-export const normaliseFragment = ens_normalize_fragment
 export const split = ens_split
 export const tokenize = ens_tokenize
-/** @deprecated use `tokenize` instead */
-export const tokenise = tokenize
 export const isCombiningMark = is_combining_mark
 export const shouldEscape = should_escape
 

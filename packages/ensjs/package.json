@@ -157,7 +157,7 @@
   "peerDependencies": {
     "@ensdomains/dnsprovejs": "^0.5.4 || ^1.0.0",
     "graphql": "^16.0.0 || ^17.0.0",
-    "viem": "^2.9.2"
+    "viem": "^2.31.5"
   },
   "peerDependenciesMeta": {
     "@ensdomains/dnsprovejs": {

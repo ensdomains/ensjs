@@ -33,7 +33,7 @@ Supported chains: `mainnet` (1) and `sepolia` (11155111).
 pnpm add @ensdomains/ensjs viem
 ```
 
-You'll also need `viem` ≥ 2.9.2 as a peer dependency. Some features need optional peer
+You'll also need `viem` (`^2.31.5`) as a peer dependency. Some features need optional peer
 dependencies:
 
 | Package | Needed for |

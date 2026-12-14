@@ -2,7 +2,7 @@ import { nameWrapperGetDataSnippet } from '@ensdomains/ensjs-abi/v1/nameWrapper'
 import type { Address, Hex } from 'viem'
 import { namehash } from 'viem/ens'
 import { afterEach, beforeAll, beforeEach, expect, it } from 'vitest'
-import { getChainContractAddress } from '../../../../contracts/getChainContractAddress.js'
+import { getChainContractAddress } from '../../../../clients/chain.js'
 import {
   publicClient,
   testClient,
@@ -66,7 +66,7 @@ const getFuses = async (name: string) => {
   const [, fuses] = await publicClient.readContract({
     abi: nameWrapperGetDataSnippet,
     address: getChainContractAddress({
-      client: publicClient,
+      chain: publicClient.chain,
       contract: 'ensNameWrapper',
     }),
     functionName: 'getData',

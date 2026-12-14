@@ -1,9 +1,6 @@
 /** @module index */
 
-export {
-  addEnsContracts,
-  addEnsL1Contracts,
-} from './contracts/addEnsContracts.js'
+export { addEnsContracts } from './contracts/addEnsContracts.js'
 export { BaseError } from './errors/base.js'
 export { NoChainError, UnsupportedChainError } from './errors/contracts.js'
 export {

@@ -6,10 +6,6 @@
 
 # index
 
-## Variables
-
-- [~~addEnsL1Contracts~~](variables/addEnsL1Contracts.md)
-
 ## Functions
 
 - [addEnsContracts](functions/addEnsContracts.md)
