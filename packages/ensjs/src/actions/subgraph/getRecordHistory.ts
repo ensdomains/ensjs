@@ -4,15 +4,8 @@ import { createSubgraphClient } from './client.js'
 import type { ResolverEvent } from './events.js'
 import type { ReturnResolverEvent } from './getNameHistory.js'
 import { gql } from './gql.js'
+import { eventTypes, recordEventFields } from './recordEvents.js'
 import { decodeResolverEvents } from './utils.js'
-
-type SubgraphResult = {
-  domain?: {
-    resolver?: {
-      events: ResolverEvent[]
-    }
-  }
-}
 
 export type GetRecordHistoryReturnType =
   | ReturnResolverEvent[]
@@ -28,99 +21,37 @@ export type GetRecordHistoryParameters<key extends RecordKey = RecordKey> = {
 
 export type GetRecordHistoryErrorType = Error
 
-const events: Record<RecordKey, ResolverEvent['type'][]> = {
-  coins: ['AddrChanged', 'MulticoinAddrChanged'],
-  abi: ['AbiChanged'],
-  contentHash: ['ContenthashChanged'],
-  name: ['NameChanged'],
-  texts: ['TextChanged'],
-} as const
+const pageSize = 100
+const query = gql`
+  query getRecordHistory($id: String!, $eventType: String!, $skip: Int!) {
+    events(
+      first: ${pageSize}
+      skip: $skip
+      where: { namehash: $id, type: $eventType }
+      orderBy: blockNumber
+      orderDirection: desc
+    ) {
+      ${recordEventFields}
+    }
+  }
+`
 
 export const getRecordHistory = async <key extends RecordKey = RecordKey>(
   client: { chain: ChainWithSubgraph },
   { name, key }: GetRecordHistoryParameters<key>,
 ): Promise<GetRecordHistoryReturnType> => {
   const subgraphClient = createSubgraphClient(client)
+  const id = namehash(name)
+  const events: ResolverEvent[] = []
 
-  const query = gql`
-    query getRecordHistory($id: String!) {
-      domain(id: $id) {
-        resolver {
-          events {
-            id
-            blockNumber
-            transactionID
-            type: __typename
-            ${
-              key === 'name'
-                ? `
-            ... on NameChanged {
-              name
-            }
-            `
-                : ''
-            }
-            ${
-              key === 'texts'
-                ? `
-            ... on TextChanged {
-              key
-              value
-            }
-            `
-                : ''
-            }
-            ${
-              key === 'coins'
-                ? `
-            ... on MulticoinAddrChanged {
-              coinType
-              multiaddr: addr
-            }
-            ... on AddrChanged {
-              addr {
-                id
-              }
-            }
-            `
-                : ''
-            }
-            ${
-              key === 'abi'
-                ? `
-            ... on AbiChanged {
-              contentType
-            }
-            `
-                : ''
-            }
-            ${
-              key === 'contentHash'
-                ? `
-            ... on ContenthashChanged {
-              hash
-            }
-            `
-                : ''
-            }
-          }
-        }
-      }
-    }
-  `
-
-  const queryVars = {
-    id: namehash(name),
+  while (true) {
+    const result = await subgraphClient.request<{ events: ResolverEvent[] }>(
+      query,
+      { id, eventType: eventTypes[key], skip: events.length },
+    )
+    events.push(...result.events)
+    if (result.events.length < pageSize) break
   }
 
-  const result = await subgraphClient.request<SubgraphResult, typeof queryVars>(
-    query,
-    queryVars,
-  )
-
-  return decodeResolverEvents(
-    (result.domain?.resolver?.events || []).filter((el) =>
-      events[key].includes(el.type),
-    ),
-  )
+  return decodeResolverEvents(events)
 }

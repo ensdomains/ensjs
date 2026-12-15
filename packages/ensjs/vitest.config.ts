@@ -1,9 +1,7 @@
 import { defineConfig } from 'vitest/config'
 
 // Shared excludes for all projects.
-// The subgraph action tests need a live ENSNode instance, so they stay out of
-// both projects. `client.test.ts` next to them is pure logic (query rewriting,
-// name hashing, a stubbed fetch) and runs in the parallel project below.
+// The get*.test.ts subgraph tests require a live indexer.
 const baseExclude = ['data/**/*', 'src/actions/subgraph/get*.test.ts']
 
 // Pure-logic tests: encoders/coders, name utils, fuses/roles, content hash,
@@ -27,6 +25,7 @@ const pureLogicTests = [
   // Registry setParent write-parameter encoder; no chain access.
   'src/actions/wallet/v2/registry/setParent.test.ts',
   'src/actions/subgraph/client.test.ts',
+  'src/actions/subgraph/history.test.ts',
   'src/actions/dns/getDnsOwner.test.ts',
   'src/actions/public/resolver/getNames.test.ts',
   'src/actions/public/resolver/resolveNameData.test.ts',
