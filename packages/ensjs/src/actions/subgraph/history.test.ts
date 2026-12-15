@@ -54,7 +54,7 @@ it('returns address changes from both resolvers after migration', async () => {
     skip: 0,
   })
   expect(requests[0].query).toMatch(
-    /where:\s*\{\s*namehash:\s*\$id,?\s*type:\s*\$eventType\s*\}/,
+    /where:\s*\{\s*namehash:\s*\$id,?\s*type:\s*\$eventType\b/,
   )
 })
 
@@ -87,19 +87,27 @@ it('keeps records after the resolver is cleared in both history actions', async 
   })
 })
 
-it('reads past full pages in descending order without losing same-block events', async () => {
+it('keeps same-block events stable when a newer block arrives between pages', async () => {
   const events = Array.from({ length: 201 }, (_, index) => ({
     id: `tx-${200 - index}`,
     type: 'AbiChanged',
     contentType: '1',
-    blockNumber: 123,
+    blockNumber: index === 0 ? 124 : 123,
   }))
-  const requests = stubPages(
-    { events: events.slice(0, 100) },
-    { events: events.slice(100, 200) },
-    { events: events.slice(200) },
-  )
+  const indexed = [...events]
+  vi.stubGlobal('fetch', async (_url: string, init: RequestInit) => {
+    const { query, variables } = JSON.parse(String(init.body))
+    expect(query).toMatch(/blockNumber_lte:\s*\$maxBlock/)
+    expect(variables.eventType).toBe('ABIChanged')
+    const { skip, maxBlock } = variables
+    const page = indexed
+      .filter(
+        (event) => maxBlock === undefined || event.blockNumber <= maxBlock,
+      )
+      .slice(skip, skip + 100)
+    if (skip === 0)
+      indexed.unshift({ ...events[0], id: 'new', blockNumber: 125 })
+    return new Response(JSON.stringify({ data: { events: page } }))
+  })
   expect(await getRecordHistory(client, { name, key: 'abi' })).toEqual(events)
-  expect(requests.map(({ variables }) => variables.skip)).toEqual([0, 100, 200])
-  expect(requests[0].variables.eventType).toBe('ABIChanged')
 })
