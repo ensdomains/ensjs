@@ -324,12 +324,12 @@ export type ChainWithSubgraph = { subgraphs: EnsSubgraph }
 export const ensL1Subgraphs = {
   [supportedL1Chains.mainnet]: {
     ens: {
-      url: 'https://api.alpha.blue.ensnode.io/subgraph',
+      url: 'https://graphql-mainnet-v1.ens.dev/graphql',
     },
   },
   [supportedL1Chains.sepolia]: {
     ens: {
-      url: 'https://v1-graphql.ens.dev/subgraph',
+      url: 'https://v1-sepolia-graphql.ens.dev',
     },
   },
 } as const satisfies Record<SupportedL1ChainId, EnsSubgraph>

@@ -10,6 +10,7 @@ import type {
   ResolverEvent,
 } from './events.js'
 import { gql } from './gql.js'
+import { eventTypes, recordEventFields } from './recordEvents.js'
 import { decodeResolverEvents } from './utils.js'
 
 export type GetNameHistoryParameters = {
@@ -33,18 +34,16 @@ export type GetNameHistoryReturnType = {
 export type GetNameHistoryErrorType = Error
 
 type SubgraphResult = {
+  events: ResolverEvent[]
   domain?: {
     events: DomainEvent[]
     registration?: {
       events: RegistrationEvent[]
     }
-    resolver?: {
-      events: ResolverEvent[]
-    }
   }
 }
 
-// Nested `{ id }` references are flattened to their id string. ENSNode can
+// Nested `{ id }` references are flattened to their id string. The subgraph can
 // return `null` for these references (e.g. a `NewResolver` event that clears
 // the resolver), so the flattened value is `string | null`.
 type FlattenedEvent<TEvent extends {}> = {
@@ -97,7 +96,7 @@ const getNameHistory = async (
   const subgraphClient = createSubgraphClient(client)
 
   const query = gql`
-    query getNameHistory($id: String!, $first: Int, $orderDirection: OrderDirection) {
+    query getNameHistory($id: String!, $first: Int, $orderDirection: OrderDirection, $resolverTypes: [String!]!) {
       domain(id: $id) {
         events(first: $first, orderDirection: $orderDirection) {
           id
@@ -168,51 +167,29 @@ const getNameHistory = async (
             }
           }
         }
-        resolver {
-          events(first: $first, orderDirection: $orderDirection) {
-            id
-            blockNumber
-            transactionID
-            type: __typename
-            ... on AddrChanged {
-              addr {
-                id
-              }
-            }
-            ... on MulticoinAddrChanged {
-              coinType
-              multiaddr: addr
-            }
-            ... on NameChanged {
-              name
-            }
-            ... on AbiChanged {
-              contentType
-            }
-            ... on PubkeyChanged {
-              x
-              y
-            }
-            ... on TextChanged {
-              key
-              value
-            }
-            ... on ContenthashChanged {
-              hash
-            }
-            ... on InterfaceChanged {
-              interfaceID
-              implementer
-            }
-            ... on AuthorisationChanged {
-              owner
-              target
-              isAuthorized
-            }
-            ... on VersionChanged {
-              version
-            }
-          }
+      }
+      events(
+        first: $first
+        where: { namehash: $id, type_in: $resolverTypes }
+        orderBy: blockNumber
+        orderDirection: $orderDirection
+      ) {
+        ${recordEventFields}
+        ... on PubkeyChanged {
+          x
+          y
+        }
+        ... on InterfaceChanged {
+          interfaceID
+          implementer
+        }
+        ... on AuthorisationChanged {
+          owner
+          target
+          isAuthorized
+        }
+        ... on VersionChanged {
+          version
         }
       }
     }
@@ -220,6 +197,14 @@ const getNameHistory = async (
 
   const queryVars = {
     id: namehash(name),
+    resolverTypes: [
+      ...Object.values(eventTypes),
+      'AddrChanged',
+      'PubkeyChanged',
+      'InterfaceChanged',
+      'AuthorisationChanged',
+      'VersionChanged',
+    ],
     first,
     orderDirection,
   }
@@ -235,8 +220,6 @@ const getNameHistory = async (
     (event: DomainEvent): ReturnDomainEvent => {
       switch (event.type) {
         case 'NewResolver': {
-          // ENSNode returns `resolver: null` when the resolver is cleared
-          // (set to the zero address), so guard against a missing reference.
           return {
             ...event,
             resolver: event.resolver?.id.split('-')[0] ?? null,
@@ -279,14 +262,10 @@ const getNameHistory = async (
     },
   )
 
-  const resolverEvents = decodeResolverEvents(
-    result.domain?.resolver?.events || [],
-  )
-
   return {
     domainEvents,
     registrationEvents: registrationEvents || null,
-    resolverEvents: resolverEvents || null,
+    resolverEvents: decodeResolverEvents(result.events),
   }
 }
 
