@@ -23,11 +23,11 @@ export type GetRecordHistoryErrorType = Error
 
 const pageSize = 100
 const query = gql`
-  query getRecordHistory($id: String!, $eventType: String!, $skip: Int!) {
+  query getRecordHistory($id: String!, $eventType: String!, $skip: Int!, $maxBlock: Int) {
     events(
       first: ${pageSize}
       skip: $skip
-      where: { namehash: $id, type: $eventType }
+      where: { namehash: $id, type: $eventType, blockNumber_lte: $maxBlock }
       orderBy: blockNumber
       orderDirection: desc
     ) {
@@ -47,7 +47,13 @@ export const getRecordHistory = async <key extends RecordKey = RecordKey>(
   while (true) {
     const result = await subgraphClient.request<{ events: ResolverEvent[] }>(
       query,
-      { id, eventType: eventTypes[key], skip: events.length },
+      {
+        id,
+        eventType: eventTypes[key],
+        skip: events.length,
+        // Keep newer blocks from shifting offsets after the first page.
+        maxBlock: events[0]?.blockNumber,
+      },
     )
     events.push(...result.events)
     if (result.events.length < pageSize) break
