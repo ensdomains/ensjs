@@ -1,5 +1,25 @@
 # @ensdomains/ensjs-react
 
+## 5.1.0
+
+### Minor Changes
+
+- [#469](https://github.com/ensdomains/ensjs/pull/469) [`01e6a88`](https://github.com/ensdomains/ensjs/commit/01e6a88facb2d350d4903f7df766ba928c5c00dd) Thanks [@v1rtl](https://github.com/v1rtl)! - Remove exports that viem now covers or that were already deprecated:
+  
+  - `ccipRequest`, `ccipBatchRequest`, `CcipRequestErrorType` and `CcipBatchRequestErrorType` from `@ensdomains/ensjs/utils`. viem handles the Universal Resolver's batch gateway (ENSIP-21) itself, so drop any `ccipRead: { request: ccipRequest(chain) }` from your client config.
+  - `addEnsL1Contracts`; use `addEnsContracts`.
+  - `getChainContractAddress` from `@ensdomains/ensjs/contracts`; use the one from `@ensdomains/ensjs/chain`, which takes `chain` instead of `client`.
+  - `normalise`, `normaliseFragment` and `tokenise`; use `normalize`, `normalizeFragment` and `tokenize`.
+  - The `GetAbi*`, `GetAddress*` and `GetText*` parameter, return and error types from `@ensdomains/ensjs/utils`, left over from removed actions.
+  - `EMPTY_ADDRESS`, `MAX_INT_64` and `MAX_DATE_INT` from `@ensdomains/ensjs/utils`; use viem's `zeroAddress` for the first.
+  
+  The `viem` peer dependency is now `^2.31.5`, the first version that resolves nested batch gateway lookups locally.
+
+### Patch Changes
+
+- Updated dependencies [[`85049b8`](https://github.com/ensdomains/ensjs/commit/85049b85a9365d699ddd5c8a05badbac9cd1dd2d), [`886d968`](https://github.com/ensdomains/ensjs/commit/886d968c390af4f3f43d540764a83ddaeefa705f), [`48646f2`](https://github.com/ensdomains/ensjs/commit/48646f2c3bc6c1ab091fa67d26b95177c44c56a8), [`01e6a88`](https://github.com/ensdomains/ensjs/commit/01e6a88facb2d350d4903f7df766ba928c5c00dd)]:
+  - @ensdomains/ensjs@6.0.0
+
 ## 5.0.1
 
 ### Patch Changes

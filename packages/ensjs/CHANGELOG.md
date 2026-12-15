@@ -1,5 +1,28 @@
 # @ensdomains/ensjs
 
+## 6.0.0
+
+### Major Changes
+
+- [#469](https://github.com/ensdomains/ensjs/pull/469) [`01e6a88`](https://github.com/ensdomains/ensjs/commit/01e6a88facb2d350d4903f7df766ba928c5c00dd) Thanks [@v1rtl](https://github.com/v1rtl)! - Remove exports that viem now covers or that were already deprecated:
+  
+  - `ccipRequest`, `ccipBatchRequest`, `CcipRequestErrorType` and `CcipBatchRequestErrorType` from `@ensdomains/ensjs/utils`. viem handles the Universal Resolver's batch gateway (ENSIP-21) itself, so drop any `ccipRead: { request: ccipRequest(chain) }` from your client config.
+  - `addEnsL1Contracts`; use `addEnsContracts`.
+  - `getChainContractAddress` from `@ensdomains/ensjs/contracts`; use the one from `@ensdomains/ensjs/chain`, which takes `chain` instead of `client`.
+  - `normalise`, `normaliseFragment` and `tokenise`; use `normalize`, `normalizeFragment` and `tokenize`.
+  - The `GetAbi*`, `GetAddress*` and `GetText*` parameter, return and error types from `@ensdomains/ensjs/utils`, left over from removed actions.
+  - `EMPTY_ADDRESS`, `MAX_INT_64` and `MAX_DATE_INT` from `@ensdomains/ensjs/utils`; use viem's `zeroAddress` for the first.
+  
+  The `viem` peer dependency is now `^2.31.5`, the first version that resolves nested batch gateway lookups locally.
+
+### Patch Changes
+
+- [#471](https://github.com/ensdomains/ensjs/pull/471) [`85049b8`](https://github.com/ensdomains/ensjs/commit/85049b85a9365d699ddd5c8a05badbac9cd1dd2d) Thanks [@Crypt0-Gr0wth](https://github.com/Crypt0-Gr0wth)! - `getAddressParameters`: hash the name as given, like the other record getters, instead of running it through `normalize` first. Names with an encoded labelhash (`[…].eth`) no longer throw in `getAddressRecord` and `getRecords` with `coins`, and the address call now uses the same node as the text, content hash and ABI calls.
+
+- [#470](https://github.com/ensdomains/ensjs/pull/470) [`886d968`](https://github.com/ensdomains/ensjs/commit/886d968c390af4f3f43d540764a83ddaeefa705f) Thanks [@syk808](https://github.com/syk808)! - Fix `encodeFuses` returning a negative signed 32-bit integer when combining child and parent fuses with the top-bit unnamed parent fuse (`0x80000000`), which caused downstream `uint32` ABI encoding (`setChildFuses`, `createSubname`) to fail with `IntegerOutOfRangeError`.
+
+- [#472](https://github.com/ensdomains/ensjs/pull/472) [`48646f2`](https://github.com/ensdomains/ensjs/commit/48646f2c3bc6c1ab091fa67d26b95177c44c56a8) Thanks [@v1rtl](https://github.com/v1rtl)! - Switch the mainnet and Sepolia subgraphs to ZigENS. `getRecordHistory` and `getNameHistory` now include V1 records from previous resolvers, even after the resolver is cleared or the name migrates to ENSv2. Both actions require ZigENS's top-level `events` query.
+
 ## 5.4.3
 
 ### Patch Changes
