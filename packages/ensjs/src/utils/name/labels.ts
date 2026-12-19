@@ -95,8 +95,9 @@ export type SaveLabelErrorType = LabelhashErrorType
  * @param label - Label to save
  */
 export function saveLabel(label: string) {
-  const hash = `${labelhash(label.toLowerCase())}`
-  return _saveLabel(hash, label)
+  const lowercased = label.toLowerCase()
+  const hash = `${labelhash(lowercased)}`
+  return _saveLabel(hash, lowercased)
 }
 
 // ================================

@@ -129,6 +129,15 @@ describe('saveLabel()', () => {
       JSON.stringify({ [labelhash('test')]: 'test' }),
     )
   })
+  it('saves the lowercased label as the preimage of its labelhash', () => {
+    global.localStorage.clear()
+    saveLabel('TeSt')
+    const saved = JSON.parse(
+      global.localStorage.getItem('ensjs:labels') as string,
+    )
+    expect(saved).toEqual({ [labelhash('test')]: 'test' })
+    expect(labelhash(saved[labelhash('test')])).toBe(labelhash('test'))
+  })
 })
 
 describe('saveName()', () => {
