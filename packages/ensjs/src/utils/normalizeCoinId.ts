@@ -25,7 +25,13 @@ export const normalizeCoinId = (
 ): NormalizeCoinIdReturnType => {
   const isString = typeof coinId === 'string'
 
-  if (isString && Number.isNaN(Number.parseInt(coinId))) {
+  if (isString) {
+    if (/^(?:0x[0-9a-fA-F]+|\d+)$/.test(coinId)) {
+      return {
+        type: 'id',
+        value: Number.parseInt(coinId),
+      } as const
+    }
     return {
       type: 'name',
       value: coinId.toLowerCase().replace(/legacy$/, 'Legacy'),
@@ -33,7 +39,7 @@ export const normalizeCoinId = (
   }
   return {
     type: 'id',
-    value: isString ? Number.parseInt(coinId as string) : (coinId as number),
+    value: coinId as number,
   } as const
 }
 
