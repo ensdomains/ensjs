@@ -9,6 +9,7 @@ import {
   type Hex,
   type PublicClient,
   type Transport,
+  toFunctionSelector,
   zeroAddress,
 } from 'viem'
 import { mainnet } from 'viem/chains'
@@ -139,6 +140,23 @@ describe('getName', () => {
           abi: universalResolverReverseSnippet,
           errorName: 'ResolverNotFound',
           args: [bytesToHex(packetToBytes('test.eth'))],
+        }),
+      })
+    })
+    const result = await getName(mockClient, {
+      address: '0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0',
+    })
+    expect(result).toBeNull()
+  })
+  it('should return null for an unsupported resolver profile when strict is false', async () => {
+    mockReadContract.mockImplementation(async () => {
+      throw new ContractFunctionRevertedError({
+        abi: universalResolverReverseSnippet,
+        functionName: 'reverse',
+        data: encodeErrorResult({
+          abi: universalResolverReverseSnippet,
+          errorName: 'UnsupportedResolverProfile',
+          args: [toFunctionSelector('name(bytes32)')],
         }),
       })
     })
