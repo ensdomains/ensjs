@@ -1,14 +1,10 @@
 import { subregistryUpdatedEventSnippet } from '@ensdomains/ensjs-abi/v2/userRegistry'
-import {
-  type Client,
-  type GetLogsErrorType,
-  type GetLogsParameters,
-  labelhash,
-} from 'viem'
+import type { Client, GetLogsErrorType, GetLogsParameters } from 'viem'
 import type { Address } from 'viem/accounts'
 import { getLogs } from 'viem/actions'
 import { getAction } from 'viem/utils'
 import { ASSERT_NO_TYPE_ERROR } from '../../../../types/internal.js'
+import { labelToCanonicalId } from '../../../../utils/v2/index.js'
 
 export type GetSubregistryHistoryParameters = {
   /** The registry address to query */
@@ -61,7 +57,7 @@ export async function getSubregistryHistory(
 
   const getLogsAction = getAction(client, getLogs, 'getLogs')
 
-  const tokenId = BigInt(labelhash(label))
+  const canonicalId = labelToCanonicalId(label)
 
   const logs = await getLogsAction({
     address: registryAddress,
@@ -70,7 +66,9 @@ export async function getSubregistryHistory(
     toBlock,
   })
 
-  // Map logs to structured history entries
+  // The event has no `labelHash`, only a `tokenId` whose low 32 bits hold a
+  // version instead of the labelhash bits, so compare with those bits cleared.
+  // The version can change over time, so an exact topic filter would miss logs.
   return logs
     .filter(
       (
@@ -80,7 +78,7 @@ export async function getSubregistryHistory(
       } =>
         log.args?.tokenId !== undefined &&
         log.args?.subregistry !== undefined &&
-        log.args.tokenId === tokenId,
+        (log.args.tokenId & ~0xffffffffn) === canonicalId,
     )
     .map((log) => ({
       tokenId: log.args.tokenId,
