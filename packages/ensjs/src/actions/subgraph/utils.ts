@@ -36,7 +36,7 @@ export type Name = {
   registrationDate: DateWithValue<number> | null
   /** Expiry date of name */
   expiryDate: DateWithValue<number> | null
-  /** Fuse values for name */
+  /** Fuse values for name, null if name is not wrapped */
   fuses: DecodedFuses | null
   /** Owner address */
   owner: Address
@@ -58,9 +58,9 @@ export const makeNameObject = (domain: SubgraphDomain): Name => {
   const registrationDate = domain.registration?.registrationDate
     ? Number.parseInt(domain.registration?.registrationDate) * 1000
     : null
-  const fuses = domain.wrappedDomain?.fuses
-    ? decodeFuses(Number.parseInt(domain.wrappedDomain.fuses))
-    : null
+  // 0 is a valid value: a wrapped name with no fuses burned.
+  const wrappedFuses = domain.wrappedDomain?.fuses ?? null
+  const fuses = wrappedFuses !== null ? decodeFuses(wrappedFuses) : null
   const expiryDateRef =
     domain.registration?.expiryDate ||
     (fuses?.parent.PARENT_CANNOT_CONTROL && domain.wrappedDomain?.expiryDate)
@@ -91,9 +91,7 @@ export const makeNameObject = (domain: SubgraphDomain): Name => {
           value: expiryDate,
         }
       : null,
-    fuses: domain.wrappedDomain?.fuses
-      ? decodeFuses(Number.parseInt(domain.wrappedDomain.fuses))
-      : null,
+    fuses,
     owner: getAddress(domain.owner.id),
     registrant: getChecksumAddressOrNull(domain.registrant?.id),
     wrappedOwner: getChecksumAddressOrNull(domain.wrappedOwner?.id),
