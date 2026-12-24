@@ -31,6 +31,8 @@ const pureLogicTests = [
   'src/actions/public/resolver/resolveNameData.test.ts',
   // Log-filter shape only; the client is mocked.
   'src/actions/public/v2/registry/getRegistrationDateFilter.test.ts',
+  // Log matching only; the client is mocked.
+  'src/actions/public/v2/registry/getSubregistryHistory.test.ts',
 ]
 
 export default defineConfig({
