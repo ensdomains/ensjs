@@ -20,7 +20,7 @@ export type GetDecodedNameReturnType = string | null
 export type GetDecodedNameErrorType = Error
 
 type SubgraphResult = {
-  namehashLookup?: { name: string }
+  namehashLookup: { name: string } | null
 } & {
   [key: `labels${number}`]: [{ labelName: string }] | []
 }
@@ -88,12 +88,9 @@ const getDecodedName = async (
 
   const attemptedDecodedLabels = [...labels]
 
-  const {
-    namehashLookup: { name: namehashLookupResult } = { name: undefined },
-    ...labelResults
-  } = decodedNameResult
-  if (namehashLookupResult) {
-    const namehashLookupLabels = namehashLookupResult.split('.')
+  const { namehashLookup, ...labelResults } = decodedNameResult
+  if (namehashLookup?.name) {
+    const namehashLookupLabels = namehashLookup.name.split('.')
     for (let i = 0; i < namehashLookupLabels.length; i += 1) {
       const label = namehashLookupLabels[i]
       if (!isEncodedLabelhash(label)) {
