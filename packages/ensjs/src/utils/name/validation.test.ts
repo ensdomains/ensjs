@@ -112,6 +112,17 @@ describe('parseInput()', () => {
       labelDataArray: expect.any(Array),
     })
   })
+  it('should parse an empty input', () => {
+    expect(parseInput('')).toEqual({
+      type: 'label',
+      normalized: undefined,
+      isShort: true,
+      isValid: false,
+      is2LD: false,
+      isETH: false,
+      labelDataArray: [],
+    })
+  })
   it('should return type as label if input is a label', () => {
     expect(parseInput('bar').type).toEqual('label')
   })

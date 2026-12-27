@@ -82,7 +82,7 @@ export const parseInput = (input: string): ParsedInputResult => {
   const isETH = tld === 'eth'
   const labelDataArray = split(nameReference)
   const isShort =
-    (labelDataArray[0].output?.length || 0) < MINIMUM_DOT_ETH_CHARS
+    (labelDataArray[0]?.output?.length || 0) < MINIMUM_DOT_ETH_CHARS
 
   if (labels.length === 1) {
     return {
