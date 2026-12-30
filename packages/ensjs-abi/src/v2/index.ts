@@ -1,4 +1,5 @@
 export * from './defaultReverseRegistrarAdapter.js'
+export * from './dnsRegistrar.js'
 export * from './enhancedAccessControl.js'
 export * from './ethRegistrar.js'
 export * from './lockedMigrationController.js'

@@ -26,6 +26,8 @@ const pureLogicTests = [
   'src/actions/wallet/v2/registry/setParent.test.ts',
   'src/actions/subgraph/client.test.ts',
   'src/actions/subgraph/history.test.ts',
+  // DNS claim write-parameter encoder; the client is mocked.
+  'src/actions/dns/claimDnsName.test.ts',
   'src/actions/dns/getDnsOwner.test.ts',
   'src/actions/public/resolver/getNames.test.ts',
   'src/actions/public/resolver/resolveNameData.test.ts',

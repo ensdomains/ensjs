@@ -1,6 +1,24 @@
 /** @module dns */
 
 export {
+  type ClaimDnsNameErrorType,
+  type ClaimDnsNameParameters,
+  type ClaimDnsNameReturnType,
+  type ClaimDnsNameWriteParametersParameters,
+  type ClaimDnsNameWriteParametersReturnType,
+  claimDnsName,
+  claimDnsNameWriteParameters,
+} from './actions/dns/claimDnsName.js'
+export {
+  type GetDnsDefaultResolverErrorType,
+  type GetDnsDefaultResolverParameters,
+  type GetDnsDefaultResolverReadParametersParameters,
+  type GetDnsDefaultResolverReadParametersReturnType,
+  type GetDnsDefaultResolverReturnType,
+  getDnsDefaultResolver,
+  getDnsDefaultResolverReadParameters,
+} from './actions/dns/getDnsDefaultResolver.js'
+export {
   type GetDnsImportDataErrorType,
   type GetDnsImportDataParameters,
   type GetDnsImportDataReturnType,
