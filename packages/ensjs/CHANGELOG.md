@@ -1,5 +1,17 @@
 # @ensdomains/ensjs
 
+## 6.0.1
+
+### Patch Changes
+
+- [#479](https://github.com/ensdomains/ensjs/pull/479) [`65a899a`](https://github.com/ensdomains/ensjs/commit/65a899aa48634d5dd0f48a11bd4ad37fdb93e2a5) Thanks [@siddhant-k08](https://github.com/siddhant-k08)! - Fix `getDecodedName` throwing a `TypeError` when the subgraph has no domain for the name. It now decodes what it can from the individual labels, and returns `null` if any label stays unknown and `allowIncomplete` is not set.
+
+- [#473](https://github.com/ensdomains/ensjs/pull/473) [`5725203`](https://github.com/ensdomains/ensjs/commit/572520336d467ecaa088cadb0483b19f339cd2b5) Thanks [@bravesasha](https://github.com/bravesasha)! - `saveLabel` now stores the lowercased label, so the saved value is the actual preimage of the labelhash it is keyed by.
+
+- [#477](https://github.com/ensdomains/ensjs/pull/477) [`c13028b`](https://github.com/ensdomains/ensjs/commit/c13028b7d4ffb739f69c4175e3f30073f18bbb1e) Thanks [@yash251](https://github.com/yash251)! - `getSubregistryHistory`: match `SubregistryUpdated` events on the token id without its version bits. The action compared the event's `tokenId` with the raw labelhash, which the registry never emits as is, so it returned an empty array for almost every name.
+  
+  Each entry now includes `blockNumber`, `logIndex`, and `transactionHash` so callers can order updates relative to other events and identify the originating transaction.
+
 ## 6.0.0
 
 ### Major Changes
