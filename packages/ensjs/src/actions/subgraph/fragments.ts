@@ -79,7 +79,7 @@ export const wrappedDomainDetailsFragment = gql`
 
 export type SubgraphWrappedDomainFragment = {
   expiryDate: string
-  fuses: string
+  fuses: number | null
 }
 
 export type SubgraphDomain = SubgraphDomainFragment & {
