@@ -95,6 +95,10 @@
       "types": "./dist/v2/ethRegistrar.d.ts",
       "default": "./dist/v2/ethRegistrar.js"
     },
+    "./v2/dnsRegistrar": {
+      "types": "./dist/v2/dnsRegistrar.d.ts",
+      "default": "./dist/v2/dnsRegistrar.js"
+    },
     "./v2/userRegistry": {
       "types": "./dist/v2/userRegistry.d.ts",
       "default": "./dist/v2/userRegistry.js"

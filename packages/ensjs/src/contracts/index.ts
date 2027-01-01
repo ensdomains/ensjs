@@ -97,6 +97,11 @@ export {
   publicResolverTextSnippet,
 } from '@ensdomains/ensjs-abi/v1/publicResolver'
 export {
+  dnsRegistrarClaimSnippet,
+  dnsRegistrarDefaultResolverSnippet,
+  dnsRegistrarErrors as dnsRegistrarV2Errors,
+} from '@ensdomains/ensjs-abi/v2/dnsRegistrar'
+export {
   ethRegistrarAvailableSnippet as l2EthRegistrarAvailableSnippet,
   ethRegistrarCommitmentsSnippet as l2EthRegistrarCommitmentsSnippet,
   ethRegistrarCommitSnippet as l2EthRegistrarCommitSnippet,
