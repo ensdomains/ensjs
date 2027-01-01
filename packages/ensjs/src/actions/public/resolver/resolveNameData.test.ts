@@ -103,6 +103,28 @@ it('does not throw on known error when strict is false', async () => {
   expect(result).toBeNull()
 })
 
+it('returns null for an unsupported resolver profile when strict is false', async () => {
+  mockReadContract.mockImplementation(async () => {
+    throw new ContractFunctionRevertedError({
+      abi: universalResolverResolveSnippet,
+      functionName: 'resolve',
+      data: encodeErrorResult({
+        abi: universalResolverResolveSnippet,
+        errorName: 'UnsupportedResolverProfile',
+        args: [toFunctionSelector('text(bytes32,string)')],
+      }),
+    })
+  })
+  const result = await resolveNameData(mockClient, {
+    name: 'test.eth',
+    data: encodeFunctionData(
+      getTextParameters({ name: 'test.eth', key: 'email' }),
+    ),
+    strict: false,
+  })
+  expect(result).toBeNull()
+})
+
 it('throws on known error when strict is true', async () => {
   const error = new ContractFunctionRevertedError({
     abi: universalResolverResolveSnippet,

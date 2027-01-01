@@ -14,6 +14,7 @@ export const isNullUniversalResolverError = (err: unknown) => {
   if (cause.data?.errorName === 'ResolverNotContract') return true
   if (cause.data?.errorName === 'ResolverError') return true
   if (cause.data?.errorName === 'HttpError') return true
+  if (cause.data?.errorName === 'UnsupportedResolverProfile') return true
 
   return false
 }
