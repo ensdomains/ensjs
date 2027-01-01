@@ -1,5 +1,5 @@
 import { subregistryUpdatedEventSnippet } from '@ensdomains/ensjs-abi/v2/userRegistry'
-import type { Client, GetLogsErrorType, GetLogsParameters } from 'viem'
+import type { Client, GetLogsErrorType, GetLogsParameters, Log } from 'viem'
 import type { Address } from 'viem/accounts'
 import { getLogs } from 'viem/actions'
 import { getAction } from 'viem/utils'
@@ -13,7 +13,10 @@ export type GetSubregistryHistoryParameters = {
   label: string
 } & Partial<Pick<GetLogsParameters, 'fromBlock' | 'toBlock'>>
 
-export type SubregistryHistoryEntry = {
+export type SubregistryHistoryEntry = Pick<
+  Log,
+  'blockNumber' | 'logIndex' | 'transactionHash'
+> & {
   tokenId: bigint
   subregistry: Address
 }
@@ -42,7 +45,7 @@ export type GetSubregistryHistoryErrorType = GetLogsErrorType
  *   label: 'example',
  *   fromBlock: 0n,
  * })
- * // [{ tokenId: 456n, subregistry: '0x...' }]
+ * // [{ tokenId: 456n, subregistry: '0x...', blockNumber: 123n, logIndex: 2, transactionHash: '0x...' }]
  */
 export async function getSubregistryHistory(
   client: Client,
@@ -83,5 +86,8 @@ export async function getSubregistryHistory(
     .map((log) => ({
       tokenId: log.args.tokenId,
       subregistry: log.args.subregistry,
+      blockNumber: log.blockNumber,
+      logIndex: log.logIndex,
+      transactionHash: log.transactionHash,
     }))
 }
