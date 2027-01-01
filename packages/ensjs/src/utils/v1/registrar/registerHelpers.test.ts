@@ -1,6 +1,6 @@
 import { namehash } from 'viem'
 import { describe, expect, it } from 'vitest'
-import { randomSecret } from './registerHelpers.js'
+import { makeCommitmentTuple, randomSecret } from './registerHelpers.js'
 
 describe('randomSecret()', () => {
   it('generates a random secret with no args', () => {
@@ -28,6 +28,47 @@ describe('randomSecret()', () => {
 
         Version: @ensdomains/ensjs@1.0.0-mock.0]
       `)
+  })
+})
+
+describe('makeCommitmentTuple() with reused records', () => {
+  const firstOwner = '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266'
+  const secondOwner = '0x70997970C51812dc3A010C7d01b50e0d17dc79C8'
+  const baseParams = {
+    duration: 31536000,
+    secret: `0x${'00'.repeat(32)}`,
+    resolverAddress: '0x231b0Ee14048e9dCcD1d247744d114a4EB5E8E63',
+    reverseRecord: true,
+  } as const
+
+  it('does not modify the supplied coins', async () => {
+    const records = { coins: [] }
+    await makeCommitmentTuple({
+      ...baseParams,
+      name: 'first.eth',
+      owner: firstOwner,
+      records,
+    })
+    expect(records).toEqual({ coins: [] })
+  })
+
+  it('sets the ETH address of each name to its own owner', async () => {
+    const records = { coins: [] }
+    await makeCommitmentTuple({
+      ...baseParams,
+      name: 'first.eth',
+      owner: firstOwner,
+      records,
+    })
+    const [, , , , , data] = await makeCommitmentTuple({
+      ...baseParams,
+      name: 'second.eth',
+      owner: secondOwner,
+      records,
+    })
+    expect(data).toHaveLength(1)
+    expect(data[0]).toContain(secondOwner.slice(2).toLowerCase())
+    expect(data[0]).not.toContain(firstOwner.slice(2).toLowerCase())
   })
 })
 

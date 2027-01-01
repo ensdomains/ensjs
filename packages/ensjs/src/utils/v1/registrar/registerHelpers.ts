@@ -152,7 +152,8 @@ export const makeCommitmentTuple = async ({
           : c.coin === 60),
     )
   ) {
-    coins.push({ coin: 60, value: owner })
+    // copy, as the array belongs to the caller
+    coins = [...coins, { coin: 60, value: owner }]
   }
 
   const data = records
