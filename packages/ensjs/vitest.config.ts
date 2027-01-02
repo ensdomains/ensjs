@@ -28,6 +28,8 @@ const pureLogicTests = [
   'src/actions/subgraph/decodedName.test.ts',
   'src/actions/subgraph/history.test.ts',
   'src/actions/dns/getDnsOwner.test.ts',
+  // Contract address for an overridden chain; the transport is mocked.
+  'src/actions/wallet/chainOverride.test.ts',
   'src/actions/public/resolver/getNames.test.ts',
   'src/actions/public/resolver/resolveNameData.test.ts',
   // Log-filter shape only; the client is mocked.

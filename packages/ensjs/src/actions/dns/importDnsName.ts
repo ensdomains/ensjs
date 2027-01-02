@@ -26,6 +26,7 @@ import type {
   WriteTransactionParameters,
 } from '../../types/index.js'
 import { ASSERT_NO_TYPE_ERROR } from '../../types/internal.js'
+import { clientWithOverrides } from '../../utils/clientWithOverrides.js'
 import type { GetDnsImportDataReturnType } from './getDnsImportData.js'
 
 type BaseImportDnsNameDataParameters = {
@@ -165,7 +166,7 @@ export async function importDnsName<
   }: ImportDnsNameParameters<TChain, TAccount, TChainOverride>,
 ): Promise<ImportDnsNameReturnType> {
   ASSERT_NO_TYPE_ERROR(wallet)
-  const data = makeFunctionData(wallet.chain, {
+  const data = makeFunctionData(clientWithOverrides(wallet, txArgs).chain, {
     name,
     address,
     dnsImportData,

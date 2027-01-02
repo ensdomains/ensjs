@@ -7,6 +7,21 @@ import { type ParseAccountErrorType, parseAccount } from 'viem/utils'
 
 export type ClientWithOverridesErrorType = ParseAccountErrorType
 
+// An override for the client's own chain may have no contracts, such as
+// `{ id: 1 }`. The missing contracts then come from the client.
+const overrideChain = (
+  clientChain: Chain | undefined,
+  chain: Chain | undefined,
+) => {
+  if (!chain) return clientChain
+  if (chain.id !== clientChain?.id) return chain
+  return {
+    ...clientChain,
+    ...chain,
+    contracts: { ...clientChain.contracts, ...chain.contracts },
+  }
+}
+
 export const clientWithOverrides = <
   chain extends Chain | undefined,
   account extends Account | undefined,
@@ -22,6 +37,6 @@ export const clientWithOverrides = <
     account: parseAccount(
       (overrides.account as Account | Address | undefined) || client.account!,
     ),
-    chain: overrides.chain || client.chain,
+    chain: overrideChain(client.chain, overrides.chain as Chain | undefined),
   } as Client<Transport, NonNullable<chain>, NonNullable<account>>
 }
