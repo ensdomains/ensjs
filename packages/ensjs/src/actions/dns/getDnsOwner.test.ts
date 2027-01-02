@@ -68,6 +68,62 @@ it('returns valid address from valid domain and record', async () => {
   expect(result).toEqual('0x8e8Db5CcEF88cca9d624701Db544989C996E3216')
 })
 
+it('finds the owner record after other TXT records', async () => {
+  handler.mockImplementation((_req, res) => {
+    res.writeHead(200, { 'Content-Type': 'application/dns-json' })
+    res.end(
+      JSON.stringify({
+        Status: 0,
+        AD: true,
+        Answer: [
+          { name: '_ens.example.com', type: 16, TTL: 0, data: '"other=1"' },
+          { name: '_ens.example.com', type: 16, TTL: 0, data: '"a=0x1234"' },
+          {
+            name: '_ens.example.com',
+            type: 16,
+            TTL: 0,
+            data: '"a=0x8e8Db5CcEF88cca9d624701Db544989C996E3216"',
+          },
+        ],
+      }),
+    )
+    res.destroy()
+  })
+
+  await expect(
+    getDnsOwner({ name: 'example.com', endpoint: serverUrl, strict: true }),
+  ).resolves.toBe('0x8e8Db5CcEF88cca9d624701Db544989C996E3216')
+})
+
+it('returns the same owner for any order of the records', async () => {
+  const records = [
+    '"a=0xb8c2C29ee19D8307cb7255e1Cd9CbDE883A267d5"',
+    '"a=0x8e8Db5CcEF88cca9d624701Db544989C996E3216"',
+  ]
+  for (const order of [records, [...records].reverse()]) {
+    handler.mockImplementation((_req, res) => {
+      res.writeHead(200, { 'Content-Type': 'application/dns-json' })
+      res.end(
+        JSON.stringify({
+          Status: 0,
+          AD: true,
+          Answer: order.map((data) => ({
+            name: '_ens.example.com',
+            type: 16,
+            TTL: 0,
+            data,
+          })),
+        }),
+      )
+      res.destroy()
+    })
+
+    await expect(
+      getDnsOwner({ name: 'example.com', endpoint: serverUrl, strict: true }),
+    ).resolves.toBe('0x8e8Db5CcEF88cca9d624701Db544989C996E3216')
+  }
+})
+
 it('throws error when .eth', async () => {
   await expect(
     getDnsOwner({ name: 'example.eth' }),

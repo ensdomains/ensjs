@@ -32,6 +32,8 @@ export type GetDnsOwnerErrorType =
   | UnsupportedNameTypeError
   | Error
 
+const addressRecordRegex = /^a=0x[a-fA-F0-9]{40}$/
+
 /**
  * Gets the DNS owner of a name, via DNS record lookup
  * @param parameters - {@link GetDnsOwnerParameters}
@@ -64,25 +66,27 @@ export async function getDnsOwner({
         responseStatus: DnsResponseStatus[response.Status],
       })
 
-    const addressRecord = response.Answer?.find(
+    const txtRecords = response.Answer?.filter(
       (record) => record.type === DnsRecordType.TXT,
-    )
-    const unwrappedAddressRecord = addressRecord?.data?.replace(
-      /^"(.*)"$/g,
-      '$1',
-    )
+    ).map((record) => record.data?.replace(/^"(.*)"$/g, '$1'))
+    // `_ens` can have other TXT records too. If several have an address, the DNS
+    // registrar uses the first one in the signed order, which is sorted.
+    const addressRecord =
+      txtRecords
+        ?.filter((record) => addressRecordRegex.test(record))
+        .sort()[0] ?? txtRecords?.[0]
 
     if (response.AD === false)
       throw new DnsDnssecVerificationFailedError({
-        record: unwrappedAddressRecord,
+        record: addressRecord,
       })
 
-    if (!addressRecord?.data) throw new DnsNoTxtRecordError()
+    if (addressRecord === undefined) throw new DnsNoTxtRecordError()
 
-    if (!unwrappedAddressRecord?.match(/^a=0x[a-fA-F0-9]{40}$/g))
-      throw new DnsInvalidTxtRecordError({ record: unwrappedAddressRecord! })
+    if (!addressRecordRegex.test(addressRecord))
+      throw new DnsInvalidTxtRecordError({ record: addressRecord })
 
-    const address = unwrappedAddressRecord?.slice(2)
+    const address = addressRecord.slice(2)
     const checksumAddress = getAddress(address)
 
     if (address !== checksumAddress)
