@@ -34,6 +34,10 @@ import {
   ASSERT_NO_TYPE_ERROR,
   EXCLUDE_TYPE_ERROR,
 } from '../../../../types/internal.js'
+import {
+  type ClientWithOverridesErrorType,
+  clientWithOverrides,
+} from '../../../../utils/clientWithOverrides.js'
 import { getNameType } from '../../../../utils/name/getNameType.js'
 import {
   type MakeLabelNodeAndParentErrorType,
@@ -283,6 +287,7 @@ export type CreateSubnameReturnType = Hash
 export type CreateSubnameErrorType =
   | CheckCanCreateSubnameErrorType
   | MakeCreateSubnameFunctionDataErrorType
+  | ClientWithOverridesErrorType
   | SendTransactionErrorType
 
 /**
@@ -338,19 +343,18 @@ export async function createSubname<
 ): Promise<CreateSubnameReturnType> {
   ASSERT_NO_TYPE_ERROR(wallet)
 
-  await checkCanCreateSubname(wallet, { name, fuses, contract })
+  const client = clientWithOverrides(wallet, txArgs)
 
-  const data = makeCreateSubnameFunctionData<typeof wallet.chain, account>(
-    wallet,
-    {
-      name,
-      contract,
-      owner,
-      resolverAddress,
-      expiry,
-      fuses,
-    } as MakeCreateSubnameFunctionDataParameters,
-  )
+  await checkCanCreateSubname(client, { name, fuses, contract })
+
+  const data = makeCreateSubnameFunctionData(client, {
+    name,
+    contract,
+    owner,
+    resolverAddress,
+    expiry,
+    fuses,
+  } as MakeCreateSubnameFunctionDataParameters)
   const writeArgs = {
     ...data,
     ...txArgs,

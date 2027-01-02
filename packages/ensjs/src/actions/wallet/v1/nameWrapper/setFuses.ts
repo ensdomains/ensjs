@@ -19,6 +19,7 @@ import type {
   WriteTransactionParameters,
 } from '../../../../types/index.js'
 import { ASSERT_NO_TYPE_ERROR } from '../../../../types/internal.js'
+import { clientWithOverrides } from '../../../../utils/clientWithOverrides.js'
 import {
   type EncodeChildFusesInputObject,
   type EncodeFusesErrorType,
@@ -119,7 +120,7 @@ export async function setFuses<
 ): Promise<SetFusesReturnType> {
   ASSERT_NO_TYPE_ERROR(client)
 
-  const data = setFusesWriteParameters<chain, account>(client, {
+  const data = setFusesWriteParameters(clientWithOverrides(client, txArgs), {
     name,
     fuses,
   })
